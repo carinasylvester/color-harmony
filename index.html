@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<link>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromatic Harmony</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Chromatic Harmony</h1>
+        </header>
+
+        <div class="main-layout">
+            <div class="panel">
+                <h2 class="panel-title">Color Palette</h2>
+                <div class="color-palette" id="colorPalette">
+                    <button class="add-color-button" id="addColorBtn">+</button>
+                </div>
+                
+                <div class="semantic-roles">
+                    <h3 class="analysis-title">Semantic Roles</h3>
+                    <div id="semanticRoles"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-title">Color Controls</h2>
+                
+                <div class="color-controls">
+                    <div class="input-group">
+                        <label for="hexInput">HEX Code</label>
+                        <div class="hex-input-container">
+                            <span class="hex-prefix">#</span>
+                            <input type="text" id="hexInput" placeholder="000000" maxlength="6">
+                        </div>
+                    </div>
+                    
+                    <div class="color-picker-container">
+                        <div class="color-picker">
+                            <canvas id="colorCanvas" width="250" height="250"></canvas>
+                        </div>
+                        <div class="current-color-display" id="currentColorDisplay"></div>
+                    </div>
+                    
+                    <div class="slider-group">
+                        <div class="slider-row">
+                            <label>R</label>
+                            <input type="range" id="rSlider" min="0" max="255" value="0">
+                            <span class="slider-value" id="rValue">0</span>
+                        </div>
+                        <div class="slider-row">
+                            <label>G</label>
+                            <input type="range" id="gSlider" min="0" max="255" value="0">
+                            <span class="slider-value" id="gValue">0</span>
+                        </div>
+                        <div class="slider-row">
+                            <label>B</label>
+                            <input type="range" id="bSlider" min="0" max="255" value="0">
+                            <span class="slider-value" id="bValue">0</span>
+                        </div>
+                    </div>
+
+					<div class="color-info-display" id="colorInfoDisplay" style="display: none;">
+                        <h3 class="panel-title">Color Information</h3>
+                        <div class="color-codes">
+                            <div class="code-item"><strong>HEX:</strong> <span id="infoHex"></span></div>
+                            <div class="code-item"><strong>RGB:</strong> <span id="infoRgb"></span></div>
+                            <div class="code-item"><strong>HSL:</strong> <span id="infoHsl"></span></div>
+                            <div class="code-item"><strong>HSV:</strong> <span id="infoHsv"></span></div>
+                            <div class="code-item"><strong>CMYK:</strong> <span id="infoCmyk"></span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-variations">
+                        <h3 class="panel-title">Color Variations</h3>
+                        <div class="variation-buttons">
+                            <button id="generateShades">Shades</button>
+                            <button id="generateTints">Tints</button>
+                            <button id="generateTones">Tones</button>
+                            <button id="generateComplementary">Complementary</button>
+                            <button id="generateAnalogous">Analogous</button>
+                            <button id="generateTriadic">Triadic</button>
+                        </div>
+                    </div>
+
+                    <div class="suggested-palette" id="suggestedPalette" style="display: none;">
+                        <h3 class="panel-title">Suggested colors</h3>
+                        <div class="suggested-colors" id="suggestedColors"></div>
+                        <button id="addAllSuggested">Add all to palette</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel analysis-panel">
+            <h2 class="panel-title">Accessibility & Harmony Analysis</h2>
+            
+            <div class="analysis-grid">
+                <div class="analysis-section">
+                    <h3 class="analysis-title">WCAG contrast analysis</h3>
+                    <div class="contrast-grid" id="contrastGrid">
+                        <!-- Contrast results will be displayed here -->
+                    </div>
+                    <div class="excluded-pairs-info">
+                        <p style="font-size: 0.85rem; color: #6b7280; margin-top: 10px;">
+                            <strong>Note:</strong> Click on any contrast result to exclude that color pair from accessibility scoring if they won't be used together in your design.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">Excluded color pairs</h3>
+                    <div id="excludedPairs" style="font-size: 0.9rem; color: #6b7280;">
+                        No excluded pairs. Click contrast results above to exclude pairs that won't be used together.
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">Color Vision Deficiency Simulation</h3>
+                    <div class="cvd-controls">
+                        <button class="cvd-button active" data-type="normal">Normal vision</button>
+                        <button class="cvd-button" data-type="protanopia">Protanopia</button>
+                        <button class="cvd-button" data-type="deuteranopia">Deuteranopia</button>
+                        <button class="cvd-button" data-type="tritanopia">Tritanopia</button>
+                        <button class="cvd-button" data-type="achromatopsia">Achromatopsia</button>
+                    </div>
+                    <div id="cvdPalette" class="color-palette">
+                        <!-- Simulated colors will appear here -->
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">Perceptual Uniformity</h3>
+                    <div class="perceptual-viz">
+                        <canvas id="perceptualCanvas" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score-card">
+                        <div class="score-value" id="harmonyScore">0</div>
+                        <div class="score-label">Harmony Score</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-value" id="accessibilityScore">0</div>
+                        <div class="score-label">Accessibility Score</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel suggestions-panel">
+            <h2 class="panel-title">Actionable Feedback & Suggestions</h2>
+            <div class="feedback-list" id="feedbackList">
+                <!-- Feedback items will appear here -->
+            </div>
+        </div>
+
+        <div class="panel export-section">
+            <h2 class="panel-title">Export & Share</h2>
+            <div class="export-buttons">
+                <button id="exportHex">Export HEX</button>
+                <button id="exportRGB">Export RGB</button>
+                <button id="exportCSS">Export CSS variables</button>
+                <button id="exportJSON">Export JSON</button>
+                <button id="generateReport">Generate Accessibility report</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Accessibility Report</h2>
+            <div id="reportContent"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
